@@ -305,5 +305,42 @@ pada package service ada class yang bernama DatbaseViewer yang pada class ini ha
 
 <img width="944" height="723" alt="{8D127F17-A700-4F75-A411-97BE1C58DE2F}" src="https://github.com/user-attachments/assets/348803ef-9572-432c-b581-1f0fde27ce45" />
 
-pada class MainApp ini guanya untuk menampilkan menu interaktif menggunakan console. User bisa memilih opsi CRUD atau melihat data. Setiap pilihan memanggil method yang sesuai di PreOrderService. Scanner membaca input dari user. Loop while berjalan terus-menerus sampai user memilih keluar. Dengan cara ini tampilan dan input dipisahkan dari logika bisnis (CRUD), membuat kode lebih rapi dan mudah di pelihara programnya.
+pada class MainApp ini guanya untuk menampilkan menu interaktif menggunakan console. User bisa memilih opsi CRUD atau melihat data. Setiap pilihan memanggil method yang sesuai di PreOrderService. Scanner membaca input dari user. Loop while berjalan terus-menerus sampai user memilih keluar. Dengan cara ini tampilan dan input dipisahkan dari logika (CRUD), membuat kode lebih rapi dan mudah di pelihara programnya.
 
+# Output 
+
+<img width="561" height="393" alt="{F4138443-0278-4009-A96F-A2E0985782CD}" src="https://github.com/user-attachments/assets/3d2c64b8-58c2-4212-8079-d466892db7c7" />
+
+Pengguna diminta unutk memasukan menu yang di inginkan, apabila memilih menu satu yaitu tambah pre order dan semua input yang di minta maka akan terdapat pesan "koneksi ke database berhasil" "data berhasil ditambahkan", artinya data berhasil masuk ke dalam database di sql nya. berikut merupakan hasil data yang di input pada java dan masuk ke dalam databse yang berarti java dengan databse saling teknokesi.
+
+<img width="1129" height="238" alt="{86481CFC-E480-4211-8776-440ABC882E1C}" src="https://github.com/user-attachments/assets/b3080db2-9d74-4e4e-afe2-886927e7a0dc" />
+
+dapat dilihat pada gambar di atas yang menunjukan bahwa data yang di input di java telah masuk ke dalam database yaitu pelanggan atas nama Ponyo.
+
+<img width="1234" height="290" alt="{E7DC3548-A39E-4A59-9177-2357CA8ADC48}" src="https://github.com/user-attachments/assets/4cef88a9-7bee-4889-b665-303577733f58" />
+
+untuk menu nomor dua adalah menampilkan semua data yang ada dari database yang sebelumnya sudah ditambahkan seperti gambar di atas.
+
+<img width="705" height="310" alt="{8CD48F43-191A-433E-8F46-484132226261}" src="https://github.com/user-attachments/assets/b33d2fa2-043a-4447-b76a-266b79aad41d" />
+
+selanjutnya adalah menu nomor tiga yang digunakan apabila ingin melakukan update terhadap preorder yang sudah ditambahkan seperti halnya yang dilakukan pada gambar di atas yaitu mengubah nama pelanggan Ponyo menjadi Ponyo Lucu, setelah nya akan muncul pesan "data berhasil diupdate". pada database juga akan terupdate yang dapat dilihat pada gambar di bawah ini:
+
+<img width="1054" height="158" alt="{AEAB1F48-214E-4CC5-A1F4-246975B71D16}" src="https://github.com/user-attachments/assets/fe1c0270-fb3c-4cc9-92b1-9e23d39234a1" />
+
+data berhasil terupdate di database.
+
+<img width="805" height="262" alt="{B3A5B3CF-CEC5-4049-B56A-31D0B23352C9}" src="https://github.com/user-attachments/assets/6b594cff-a74b-4490-80ed-a69ef1133f7a" />
+
+dapat dilihat bahwa pada gambar sebelumnya, terdapat tida baris data pada tabel preorder_songket, tetapi pada terminal di pilih menu nomor empat yang digunakan unutk menghapus data preorder. terdapat pesan "data berhasil dihapus", hasil nya pada database adalah seperti gambar di bawah berikut:
+
+<img width="1159" height="198" alt="{D95D497C-5959-4798-BBB7-B7F572437F1A}" src="https://github.com/user-attachments/assets/8eb16301-9306-4ee1-af45-4549d363b9b4" />
+
+pada gambar di atas, data preorder dengan pelanggan atas nama Nova Chan sudah tidak ada lagi atau berhasil dihapus dari databse melalui java.
+
+<img width="863" height="293" alt="{CE4DCFCC-D254-434F-BF51-04746C9E2C9B}" src="https://github.com/user-attachments/assets/3e9fa101-2a43-4715-8ecb-cf117bdbac57" />
+
+menu nomor lima digunakan unutk meelihat data preorder dengan Statement Viewer yang sebelumnya sudah ditambahkan method tersebut di program PreOrderSongket.
+
+<img width="910" height="265" alt="{38077DD7-56F4-4FC1-8464-78FED7A4F9C0}" src="https://github.com/user-attachments/assets/6767e691-d26e-426e-9dbd-c2429009794f" />
+
+Menu nomor enam digunakan unutk keluar dari program dan keluar dari perulangan.
