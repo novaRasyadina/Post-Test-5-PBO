@@ -252,6 +252,14 @@ apabila di pilih menu nomor satu maka akan menampilkan tampilan seperti output s
 
 # Package dan Class Tambahan #
 
+<img width="482" height="108" alt="{DA860C0C-06C6-4095-9736-7823780A3330}" src="https://github.com/user-attachments/assets/c3c1f061-377e-4135-8b2a-4ebd5f4f3ce3" />
+
+sebelumnya apabila ingin menyambungkan atau membuat koneksi antara java dengan database SQL maka perlu menambahkan Library SQL dan JAR ke dalam project dengan add Dependencies. 
+
+<img width="742" height="683" alt="{2B0BEF5D-0E95-4978-B33F-20CACDAB00D9}" src="https://github.com/user-attachments/assets/1f82c0cb-e29b-4f8c-9b3d-9557aa0b97f4" />
+
+kemudian pilih connector yang sesuai dengan versinya, di sini menggunakan versi 9.4.0
+
 <img width="489" height="520" alt="{09D37BC5-24B7-489A-9FBA-BADB985153BE}" src="https://github.com/user-attachments/assets/8af1cac1-ba41-4a64-a313-6b04c112ab01" />
 
 
