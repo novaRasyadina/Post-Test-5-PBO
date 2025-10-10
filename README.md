@@ -255,8 +255,55 @@ apabila di pilih menu nomor satu maka akan menampilkan tampilan seperti output s
 <img width="489" height="520" alt="{09D37BC5-24B7-489A-9FBA-BADB985153BE}" src="https://github.com/user-attachments/assets/8af1cac1-ba41-4a64-a313-6b04c112ab01" />
 
 
+Terdapat package dan class tambahan pada program ini yaitu package Util dengan class DBConnection untuk menghubungkan mysql php my admin dengan java netbeans, pada package service yaitu class database viewer untuk melihat data yang berhasil di tambahkan ke database dengan query SELECT, dan terakhir pada Package main terdapat tambahan class TestKoneksi untuk mengetes saambungan java netbeans ke database.
 
 <img width="1903" height="697" alt="{AAB77421-05E5-49EA-9219-028FB66C63B4}" src="https://github.com/user-attachments/assets/90ec759e-6e02-4cbc-becc-05ddf0e8701d" />
+
+gambar di atas adalah hasil dari pembuatan tabel pada database db_preorder_kain dengan nama tabel preorder_songket dengan fitur tambahkan tabel dan jumlah kolom di database.
+
 <img width="1422" height="893" alt="{1127CC52-9C3F-4610-BA74-F5B4D100E5CE}" src="https://github.com/user-attachments/assets/0a2260e4-9bcc-48b6-99e4-4077576165e2" />
+
+selanjutnya pada gambar di atas adalah penambahan data awal pada menu insert
+
 <img width="1671" height="556" alt="{4EF9A3AA-D61F-48E4-AA72-A97427092350}" src="https://github.com/user-attachments/assets/c811ab86-093f-4d7c-8dbb-d1e3e5240f08" />
+
+hasilnya seperti gambar di atas.
+
+<img width="991" height="598" alt="{D7F369AF-8800-4BBE-A7AA-B2202ACDE4FB}" src="https://github.com/user-attachments/assets/660b6c07-e110-48f4-8b5a-c6ac0dd219c5" />
+
+di class ini adalah titik pusat unutk semua koneksi ke database mysql. ada URL yang menentukan alamat database yang akan dihubungkan, port default mysql, dan nama database. user dan password digunakan unutk autentikasi ke server mysql. dengan memanggil DriverManager.getConnection, java akan mencoba membuka koneksi ke database mennggunakan pernyataan yang diberikan. jika koneksi berhasil, objek Connection dibuat dan dicetak bahwa koneksi berhasil. Jika gagal, exception tertangkap dan ditampilkan, sehingga programmer bisa mengetahui kesalahan, misalnya server mysql tidak running atau pernyataan tugasnya salah. Objek Connection dikembalikan agar kelas lain bisa menggunakannya. Penutupan koneksi tidak dilakukan di sini, karena diatur oleh pemanggil, biasanya melalui try-with-resources untuk memastikan koneksi tertutup otomatis setelah selesai digunakan.
+
+<img width="755" height="436" alt="{A61A65E4-0D6C-4369-A05A-E18F4A5813B0}" src="https://github.com/user-attachments/assets/4a054dc7-0b36-493c-a1e0-d32748e8943b" />
+
+class ini dibuat untuk mengecek apakah koneksi ke database berhasil atau tidak. program memanggil getConnection() dari DBConnection, dan kemudian memeriksa apakah objek Connection yang dikembalikan tidak null. jika objek Connection tidak null, berarti database dapta diakses dan program siap menjalankan operasi SQL lainnya. jika null, berarti ada masalah pada koneksi, dan user akan diberitahu. 
+
+#** Pada Package Service bagian PreOrderService ini adalah terjadinya penerapan Object Relational Mapping(ORM)**#
+
+<img width="1387" height="739" alt="{8E00CB6C-C48A-4D88-8342-EF373F5818BD}" src="https://github.com/user-attachments/assets/28a5b0eb-3de9-48ad-8645-81da0258e8bf" />
+
+di sini program meminta input dari user unutk semua field preorder seperti nama pelanggan, alamat, jenis kain, jumlah dan total harga. kemudian dibuat query SQL unutk insert data ke tabel preorder_songket dengan menggunakan PreparedStatement. PreparedStatement digunakan agar query lebih aman dari SQL Injection, dengan tanda ? sebagai placeholder parameter yang nantinya diisi menggunakan stmt.setString, stmt.setInt, atau stmt.setDouble sesuai tipe data masing-masing. executeUpdate() mengeksekusi query dan menambahkan data ke database. Karena menggunakan try-with-resources, objek Connection dan PreparedStatement otomatis ditutup setelah selesai, sehingga tidak ada memory leak atau koneksi yang bocor. Jika terjadi kesalahan, SQLException ditangkap dan dicetak untuk mengetahui masalahnya.
+
+<img width="805" height="723" alt="{0696AAB8-8533-4843-9442-B371819909E9}" src="https://github.com/user-attachments/assets/1dff2c37-4191-4711-8f17-ff5fa8dc46aa" />
+
+pada bagian tampilkan data seperti gambar di atas, program mengeksekusi dengan query SELECT untuk menampilkan semua data preoreder. statement digunakan karena query tidak memiliki parameter. ResultSet menampung hasil query dan dibaca baris per baris dengan rs.next(). Setiap baris kemudian dipetakan ke objek PreOrderSongket, yang merupakan representasi Java dari tabel database. Mapping ini adalah proses Object Relational Mapping (ORM), karena setiap baris database diubah menjadi objek Java sehingga mudah digunakan dalam aplikasi. Hasilnya ditambahkan ke list, dan kemudian ditampilkan di console. Dengan try with resources, Connection, Statement, dan ResultSet akan otomatis tertutup setelah selesai digunakan.
+
+<img width="973" height="522" alt="{1DE28E9F-A57A-49FA-8041-648B6D52F6AC}" src="https://github.com/user-attachments/assets/c37a3075-f3bd-4ae5-9867-d9a4cbd5e267" />
+
+pada gambar di atas adalah metode yang meminta user memasukan id data yang ingin diupdate beserta nama dan alamat baru. query UPDATE dibuat menggunakan PrparedStatement agar aman. penempatan tanda tanya diisi sesuai input userr. executeUpdate() mengeksekusi update dan mengembalikan jumlah baris yang berhasil diubah. Jika id ditemukan, output menampilkan bahwa data berhasil diupdate. Connection dan PreparedStatement ditutup otomatis karena menggunakan try with resources.
+
+<img width="971" height="392" alt="{D33D2E3A-911A-44B9-9EA0-331FA4D6F9BE}" src="https://github.com/user-attachments/assets/8af4366f-e4b1-4b96-91da-be95c7ac34d7" />
+
+di sini user memasukan id data yang ingin dihapus. PreparedStatement digunakan untuk meastikan query aman. executeUpdate() dijalankan dan mengembalikan jumlah baris yang dihapus. Jika ada baris yang terhapus, output memberitahu user bahwa penghapusan berhasil. Semua resource ditutup otomatis setelah blok try selesai.
+
+<img width="1038" height="506" alt="{4A96A260-611D-4375-8F49-9D8110705BF7}" src="https://github.com/user-attachments/assets/3cdd1e87-8951-4747-aa4d-608f18b7acec" />
+
+ResultSet digunakan untuk membaca hasil query. Setiap baris dicetak di console dengan format rapi menggunakan printf. Connection, Statement, dan ResultSet otomatis ditutup karena try with resources.
+
+<img width="991" height="725" alt="{A5A3CD02-A39E-4BC9-B098-21494528BAD8}" src="https://github.com/user-attachments/assets/14c938a8-a1ca-4442-8e03-13e221e43ff1" />
+
+pada package service ada class yang bernama DatbaseViewer yang pada class ini hanya menampilkan data dari tabel preorder. statement digunakan karena query tidak ada parameter. ResultSet menampung hasil query dan dibaca baris per baris. setiap kolom dicetak di console. Connectioon dan statement ditutup otomatis karna menggunakan Try With Resources, sehingga tidak ada koneksi yang bocor.
+
+<img width="944" height="723" alt="{8D127F17-A700-4F75-A411-97BE1C58DE2F}" src="https://github.com/user-attachments/assets/348803ef-9572-432c-b581-1f0fde27ce45" />
+
+pada class MainApp ini guanya untuk menampilkan menu interaktif menggunakan console. User bisa memilih opsi CRUD atau melihat data. Setiap pilihan memanggil method yang sesuai di PreOrderService. Scanner membaca input dari user. Loop while berjalan terus-menerus sampai user memilih keluar. Dengan cara ini tampilan dan input dipisahkan dari logika bisnis (CRUD), membuat kode lebih rapi dan mudah di pelihara programnya.
 
